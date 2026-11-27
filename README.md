@@ -1,4 +1,4 @@
-# Assignment 1 — AI Document Metadata Extraction
+# Legaltract — AI Document Metadata Extraction
 
 An end-to-end Python system for extracting six structured metadata fields from rental agreements in **PNG** (scanned image) and **DOCX** formats, independent of document template, using OCR + ordered document parsing + **Groq LLM** semantic extraction + **Pydantic** validation, exposed via both a CLI and a **FastAPI** web service.
 
@@ -36,34 +36,29 @@ $$\text{Recall} = \frac{\text{True}}{\text{True} + \text{False}}$$
    - **Evaluator** for strict exact-match per-field recall (`outputs/metrics.json`), whitespace-normalized diagnostic recall, and held-out-only subset reporting.
    - **FastAPI Service** (`GET /`, `GET /health`, `POST /extract`) with a minimal web UI, upload size limits, and `400`/`413`/`415`/`422`/`503` error handling.
 
-```
-Document Input (PNG / DOCX)
-   ├── PNG  ──► Pillow (EXIF, grayscale, autocontrast) + OCR (Tesseract / RapidOCR)
-   └── DOCX ──► python-docx ordered body parser (paragraphs + tables, OCR fallback)
-          │
-          ▼
-   Document Text (untrusted-data delimiters)
-          │
-          ▼
-   AI Extraction Engine (Groq LLM + Prompt Engineering + Training-Only Few-Shot)
-          │   - temperature = 0, JSON object output, HTTP 429/503 backoff
-          ▼
-   Pydantic Validation (AgreementMetadata + 1 bounded retry + raw date flagging)
-          │
-          ├──► CLI Batch Export (`outputs/predictions.csv` + `outputs/run_metadata.json`)
-          ├──► Evaluation Engine (`outputs/metrics.json` — official exact-match recall)
-          └──► FastAPI REST API + Web UI (`GET /`, `GET /health`, `POST /extract`)
+```mermaid
+flowchart TD
+    A["Document Input (PNG / DOCX)"] --> B["PNG Reader: Pillow + Tesseract / RapidOCR"]
+    A --> C["DOCX Reader: python-docx Ordered Parser + OCR Fallback"]
+    B --> D["Extracted Document Text (Untrusted-Data Delimiters)"]
+    C --> D
+    D --> E["AI Extraction Engine (Groq LLM, temperature=0, Few-Shot)"]
+    E --> F["Pydantic Validation (AgreementMetadata + 1 Bounded Retry + Date Flagging)"]
+    F --> G["CLI Batch Export (predictions.csv + run_metadata.json)"]
+    F --> H["Evaluation Engine (metrics.json Exact-Match Recall)"]
+    F --> I["FastAPI REST Service & Web UI (GET /, GET /health, POST /extract)"]
 ```
 
 ---
 
 ## 3. Project Structure
 
-```
-Assignment 1/
+```text
+Legaltract/
 ├── README.md
 ├── pyproject.toml
 ├── .env.example
+├── .gitignore
 ├── data/
 │   ├── train/
 │   ├── test/
@@ -82,12 +77,6 @@ Assignment 1/
 │       ├── evaluate.py     # Official per-field exact-match recall evaluator
 │       └── api.py          # FastAPI REST service & web UI
 ├── tests/
-│   ├── test_api.py
-│   ├── test_cli.py
-│   ├── test_evaluate.py
-│   ├── test_extraction.py
-│   ├── test_phase1_smoke.py
-│   └── test_readers.py
 └── outputs/
     ├── predictions.csv
     ├── metrics.json
@@ -100,7 +89,8 @@ Assignment 1/
 
 ### Python Environment
 ```powershell
-cd "Assignment 1"
+git clone https://github.com/Nikhil-X-codes/Legaltract.git
+cd Legaltract
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
@@ -127,22 +117,22 @@ GROQ_TIMEOUT_SECONDS=60
 
 ### Dataset Inventory
 ```powershell
-.\.venv\Scripts\python.exe -m agreement_extractor.cli inventory --docs data/train --labels data/train.csv
+python -m agreement_extractor.cli inventory --docs data/train --labels data/train.csv
 ```
 
 ### Batch Extraction (Test Set)
 ```powershell
-.\.venv\Scripts\python.exe -m agreement_extractor.cli extract --input data/test --output outputs/predictions.csv --prompt-style few_shot
+python -m agreement_extractor.cli extract --input data/test --output outputs/predictions.csv --prompt-style few_shot
 ```
 
 ### Official Per-Field Recall Evaluation
 ```powershell
-.\.venv\Scripts\python.exe -m agreement_extractor.evaluate --predictions outputs/predictions.csv --labels data/test.csv --output outputs/metrics.json
+python -m agreement_extractor.evaluate --predictions outputs/predictions.csv --labels data/test.csv --output outputs/metrics.json
 ```
 
 ### FastAPI Service & Web UI
 ```powershell
-.\.venv\Scripts\uvicorn.exe agreement_extractor.api:app --host 127.0.0.1 --port 8000
+uvicorn agreement_extractor.api:app --host 127.0.0.1 --port 8000
 ```
 - **Web UI**: `http://127.0.0.1:8000/`
 - **Swagger UI**: `http://127.0.0.1:8000/docs`
@@ -155,7 +145,7 @@ curl -X POST "http://127.0.0.1:8000/extract" -F "file=@data/test/228094620-Renta
 
 ### Run Automated Tests
 ```powershell
-.\.venv\Scripts\pytest.exe tests/ -v
+pytest tests/ -v
 ```
 Verified suite result: **27 passed in 57.78s** (covering smoke/inventory checks, PNG & DOCX readers, schema/retry/prompt-injection/Groq unit tests, CLI batch export, recall evaluator, and FastAPI endpoints).
 
@@ -164,7 +154,7 @@ Verified suite result: **27 passed in 57.78s** (covering smoke/inventory checks,
 ## 6. Reproducibility, Predictions & Recall Results
 
 - **Run Configuration**: `groq` / `qwen/qwen3.8-27b` (`temperature=0`, `response_format={"type": "json_object"}`), `few_shot` prompt, `rapidocr-onnxruntime==1.2.3` OCR fallback.
-- **Phase 4 Development Evaluation (`data/train`, 9 matched documents, excluding `24158401`)**:
+- **Development Evaluation (`data/train`, 9 matched documents, excluding `24158401`)**:
   - `zero_shot`: **38.89%** exact micro recall (`21/54`), **51.85%** trimmed (`30.56%` exact on 6 non-exemplar docs).
   - `few_shot`: **40.74%** exact micro recall (`22/54`), **53.70%** trimmed (`33.33%` exact on 6 non-exemplar docs). Selected `few_shot`.
 

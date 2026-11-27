@@ -11,6 +11,3 @@ build/
 .env
 .env.*
 !.env.example
-
-# Local dataset & original agreements
-data/
