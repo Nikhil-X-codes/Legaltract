@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agreement-extractor"
+version = "0.1.0"
+description = "AI-based document metadata extraction system for rental agreements."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.165.0",
+    "httpx==0.29.0",
+    "Pillow==13.0.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.3",
+    "pytesseract==0.3.13",
+    "python-docx==1.2.0",
+    "python-dotenv==1.2.4",
+    "python-multipart==0.0.34",
+    "rapidocr-onnxruntime==1.2.3",
+    "uvicorn==0.54.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+]
+
+[project.scripts]
+agreement-extractor = "agreement_extractor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

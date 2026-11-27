@@ -1,0 +1,57 @@
+{
+  "timestamp_utc": "2026-11-27T08:06:05.837952+00:00",
+  "input_path": "data\\test",
+  "output_csv": "outputs\\predictions.csv",
+  "provider": "groq",
+  "model": "qwen/qwen3.8-27b",
+  "prompt_style": "few_shot",
+  "document_count": 4,
+  "success_count": 4,
+  "failed_count": 0,
+  "documents": [
+    {
+      "document_id": "156155545-Rental-Agreement-Kns-Home",
+      "filename": "156155545-Rental-Agreement-Kns-Home.pdf.docx",
+      "status": "success",
+      "attempts": 1,
+      "ocr_used": false,
+      "flags": [],
+      "warnings": [],
+      "error": null
+    },
+    {
+      "document_id": "228094620-Rental-Agreement",
+      "filename": "228094620-Rental-Agreement.pdf.docx",
+      "status": "success",
+      "attempts": 1,
+      "ocr_used": false,
+      "flags": [],
+      "warnings": [],
+      "error": null
+    },
+    {
+      "document_id": "24158401-Rental-Agreement",
+      "filename": "24158401-Rental-Agreement.png",
+      "status": "success",
+      "attempts": 1,
+      "ocr_used": true,
+      "flags": [],
+      "warnings": [
+        "Tesseract binary not found; used rapidocr-onnxruntime fallback."
+      ],
+      "error": null
+    },
+    {
+      "document_id": "95980236-Rental-Agreement",
+      "filename": "95980236-Rental-Agreement.png",
+      "status": "success",
+      "attempts": 1,
+      "ocr_used": true,
+      "flags": [],
+      "warnings": [
+        "Tesseract binary not found; used rapidocr-onnxruntime fallback."
+      ],
+      "error": null
+    }
+  ]
+}

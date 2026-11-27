@@ -1,0 +1,301 @@
+{
+  "predictions_path": "outputs/predictions.csv",
+  "labels_path": "data/test.csv",
+  "missing_prediction_ids": [],
+  "empty_label_cells": [],
+  "official_exact_match": {
+    "total_documents": 4,
+    "per_field": {
+      "Aggrement Value": {
+        "true": 4,
+        "false": 0,
+        "total": 4,
+        "recall": 1.0,
+        "recall_pct": 100.0
+      },
+      "Aggrement Start Date": {
+        "true": 4,
+        "false": 0,
+        "total": 4,
+        "recall": 1.0,
+        "recall_pct": 100.0
+      },
+      "Aggrement End Date": {
+        "true": 3,
+        "false": 1,
+        "total": 4,
+        "recall": 0.75,
+        "recall_pct": 75.0
+      },
+      "Renewal Notice (Days)": {
+        "true": 4,
+        "false": 0,
+        "total": 4,
+        "recall": 1.0,
+        "recall_pct": 100.0
+      },
+      "Party One": {
+        "true": 0,
+        "false": 4,
+        "total": 4,
+        "recall": 0.0,
+        "recall_pct": 0.0
+      },
+      "Party Two": {
+        "true": 1,
+        "false": 3,
+        "total": 4,
+        "recall": 0.25,
+        "recall_pct": 25.0
+      }
+    },
+    "macro_recall": 0.666667,
+    "micro_recall": 0.666667,
+    "micro_true": 16,
+    "micro_total": 24
+  },
+  "diagnostic_trimmed_normalized": {
+    "total_documents": 4,
+    "per_field": {
+      "Aggrement Value": {
+        "true": 4,
+        "false": 0,
+        "total": 4,
+        "recall": 1.0,
+        "recall_pct": 100.0
+      },
+      "Aggrement Start Date": {
+        "true": 4,
+        "false": 0,
+        "total": 4,
+        "recall": 1.0,
+        "recall_pct": 100.0
+      },
+      "Aggrement End Date": {
+        "true": 3,
+        "false": 1,
+        "total": 4,
+        "recall": 0.75,
+        "recall_pct": 75.0
+      },
+      "Renewal Notice (Days)": {
+        "true": 4,
+        "false": 0,
+        "total": 4,
+        "recall": 1.0,
+        "recall_pct": 100.0
+      },
+      "Party One": {
+        "true": 4,
+        "false": 0,
+        "total": 4,
+        "recall": 1.0,
+        "recall_pct": 100.0
+      },
+      "Party Two": {
+        "true": 2,
+        "false": 2,
+        "total": 4,
+        "recall": 0.5,
+        "recall_pct": 50.0
+      }
+    },
+    "macro_recall": 0.875,
+    "micro_recall": 0.875,
+    "micro_true": 21,
+    "micro_total": 24
+  },
+  "secondary_held_out_excluding_overlap": {
+    "total_documents": 3,
+    "per_field": {
+      "Aggrement Value": {
+        "true": 3,
+        "false": 0,
+        "total": 3,
+        "recall": 1.0,
+        "recall_pct": 100.0
+      },
+      "Aggrement Start Date": {
+        "true": 3,
+        "false": 0,
+        "total": 3,
+        "recall": 1.0,
+        "recall_pct": 100.0
+      },
+      "Aggrement End Date": {
+        "true": 2,
+        "false": 1,
+        "total": 3,
+        "recall": 0.666667,
+        "recall_pct": 66.67
+      },
+      "Renewal Notice (Days)": {
+        "true": 3,
+        "false": 0,
+        "total": 3,
+        "recall": 1.0,
+        "recall_pct": 100.0
+      },
+      "Party One": {
+        "true": 0,
+        "false": 3,
+        "total": 3,
+        "recall": 0.0,
+        "recall_pct": 0.0
+      },
+      "Party Two": {
+        "true": 1,
+        "false": 2,
+        "total": 3,
+        "recall": 0.333333,
+        "recall_pct": 33.33
+      }
+    },
+    "macro_recall": 0.666667,
+    "micro_recall": 0.666667,
+    "micro_true": 12,
+    "micro_total": 18
+  },
+  "per_document": {
+    "156155545-Rental-Agreement-Kns-Home": {
+      "missing_prediction": false,
+      "fields": {
+        "Aggrement Value": {
+          "expected": "12000",
+          "predicted": "12000",
+          "exact_match": true
+        },
+        "Aggrement Start Date": {
+          "expected": "15.12.2012",
+          "predicted": "15.12.2012",
+          "exact_match": true
+        },
+        "Aggrement End Date": {
+          "expected": "14.11.2013",
+          "predicted": "14.11.2013",
+          "exact_match": true
+        },
+        "Renewal Notice (Days)": {
+          "expected": "30",
+          "predicted": "30",
+          "exact_match": true
+        },
+        "Party One": {
+          "expected": "V.K.NATARAJ ",
+          "predicted": "V.K.NATARAJ",
+          "exact_match": false
+        },
+        "Party Two": {
+          "expected": " VYSHNAVI DAIRY SPECIALITIES Private Ltd",
+          "predicted": "SRI VYSHNAVI DAIRY SPECIALITIES Private Ltd.",
+          "exact_match": false
+        }
+      }
+    },
+    "228094620-Rental-Agreement": {
+      "missing_prediction": false,
+      "fields": {
+        "Aggrement Value": {
+          "expected": "15000",
+          "predicted": "15000",
+          "exact_match": true
+        },
+        "Aggrement Start Date": {
+          "expected": "07.07.2013",
+          "predicted": "07.07.2013",
+          "exact_match": true
+        },
+        "Aggrement End Date": {
+          "expected": "06.06.2014",
+          "predicted": "06.06.2014",
+          "exact_match": true
+        },
+        "Renewal Notice (Days)": {
+          "expected": "30",
+          "predicted": "30",
+          "exact_match": true
+        },
+        "Party One": {
+          "expected": " KAPIL MEHROTRA ",
+          "predicted": "KAPIL MEHROTRA",
+          "exact_match": false
+        },
+        "Party Two": {
+          "expected": ".B.Kishore ",
+          "predicted": "B.Kishore",
+          "exact_match": false
+        }
+      }
+    },
+    "24158401-Rental-Agreement": {
+      "missing_prediction": false,
+      "fields": {
+        "Aggrement Value": {
+          "expected": "12000",
+          "predicted": "12000",
+          "exact_match": true
+        },
+        "Aggrement Start Date": {
+          "expected": "01.04.2008",
+          "predicted": "01.04.2008",
+          "exact_match": true
+        },
+        "Aggrement End Date": {
+          "expected": "31.03.2009",
+          "predicted": "31.03.2009",
+          "exact_match": true
+        },
+        "Renewal Notice (Days)": {
+          "expected": "60",
+          "predicted": "60",
+          "exact_match": true
+        },
+        "Party One": {
+          "expected": "Hanumaiah ",
+          "predicted": "Hanumaiah",
+          "exact_match": false
+        },
+        "Party Two": {
+          "expected": " Vishal Bhardwaj ",
+          "predicted": "Vishal Bhardwaj",
+          "exact_match": false
+        }
+      }
+    },
+    "95980236-Rental-Agreement": {
+      "missing_prediction": false,
+      "fields": {
+        "Aggrement Value": {
+          "expected": "9000",
+          "predicted": "9000",
+          "exact_match": true
+        },
+        "Aggrement Start Date": {
+          "expected": "01.04.2010",
+          "predicted": "01.04.2010",
+          "exact_match": true
+        },
+        "Aggrement End Date": {
+          "expected": "31.03.2011",
+          "predicted": "28.02.2011",
+          "exact_match": false
+        },
+        "Renewal Notice (Days)": {
+          "expected": "30",
+          "predicted": "30",
+          "exact_match": true
+        },
+        "Party One": {
+          "expected": " S.Sakunthala",
+          "predicted": "S.Sakunthala",
+          "exact_match": false
+        },
+        "Party Two": {
+          "expected": "V.V.Ravi Kian",
+          "predicted": "V.V.Ravi Kian",
+          "exact_match": true
+        }
+      }
+    }
+  }
+}
